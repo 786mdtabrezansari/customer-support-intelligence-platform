@@ -28,3 +28,6 @@ Thumbs.db
 
 # Node.js / Markdownlint tooling
 node_modules/
+
+# Interview preparation guide (local only)
+docs/INTERVIEW_PREPARATION_GUIDE.md

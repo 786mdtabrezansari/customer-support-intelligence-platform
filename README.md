@@ -30,6 +30,7 @@ Support desks face manual triage latency, subjective prioritization, reactive SL
 ## System Architecture
 
 ```mermaid
+%%{init: {'flowchart': {'wrappingWidth': 450, 'subGraphTitleMargin': {'top': 8, 'bottom': 18}}}}%%
 flowchart TD
     subgraph UI["Streamlit Frontend (:8501) — ADR 0006 REST-Only"]
         Portal[Public Customer Portal\nSubmit Ticket & Track Status]
@@ -141,6 +142,7 @@ Response SLA freezes permanently at `first_responded_at` (first `AGENT` reply), 
 │   ├── ARCHITECTURE_AND_ML_GUIDE.md
 │   ├── BRD.md
 │   ├── DEPLOYMENT_AND_OPERATIONS_GUIDE.md
+│   ├── INTERVIEW_PREPARATION_GUIDE.md
 │   ├── PHASE_7_5_1..4_COMPLETION_RECORD.md
 │   └── SAD.md
 ├── notebooks/                       # Offline preprocessing & exploration notebooks
@@ -155,7 +157,9 @@ Response SLA freezes permanently at `first_responded_at` (first `AGENT` reply), 
 │   └── ui/                          # Streamlit Customer Portal & Staff Console
 ├── tests/                           # 22 unittest modules
 ├── .env.example
+├── .markdownlint.json
 ├── alembic.ini
+├── package.json
 └── requirements.txt
 ```
 
@@ -173,9 +177,12 @@ Response SLA freezes permanently at `first_responded_at` (first `AGENT` reply), 
 
 Run the following commands from the project root in **Windows PowerShell**:
 
-1. **Activate the virtual environment (or create it if missing):**
+1. **Clone the repository and activate the virtual environment (or create it if missing):**
 
    ```powershell
+   git clone https://github.com/786mdtabrezansari/customer-support-intelligence-platform.git
+   cd customer-support-intelligence-platform
+   git checkout development
    python -m venv .venv
    .\.venv\Scripts\Activate.ps1
    pip install -r requirements.txt
@@ -277,12 +284,19 @@ Automated tests use Python's standard-library **`unittest`** runner across 22 mo
 
 - **Test Categories:** Core config & schemas (`test_config.py`, `test_schemas.py`), routing/SLA & ML/LLM services (`test_routing_service.py`, `test_prediction_service.py`, `test_llm_service.py`), database & ticket lifecycle (`test_database_*.py`, `test_ticket_service.py`), FastAPI auth/routes/PG16 E2E (`test_api_auth.py`, `test_api_routes.py`, `test_api_e2e_postgres.py`), and Streamlit UI `AppTest` + `httpx.MockTransport` + ADR 0006 isolation (`tests/test_ui_*.py`).
 
+- **Documentation Lint Check (`markdownlint-cli`):**
+
+  ```powershell
+  npm run lint:md
+  ```
+
 ---
 
 ## Operational Documentation
 
 - [Deployment & Operations Guide](docs/DEPLOYMENT_AND_OPERATIONS_GUIDE.md)
 - [Architecture & Machine Learning Guide](docs/ARCHITECTURE_AND_ML_GUIDE.md)
+- [Interview Preparation Guide](docs/INTERVIEW_PREPARATION_GUIDE.md)
 - [Business Requirements Document (BRD)](docs/BRD.md)
 - [System Architecture Document (SAD)](docs/SAD.md)
 - [Architecture Decision Records (ADRs 0001–0007)](docs/adr/README.md)
