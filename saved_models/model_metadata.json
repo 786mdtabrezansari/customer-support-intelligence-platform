@@ -1,0 +1,508 @@
+{
+  "dataset_path": "data/processed/support_tickets_10k.csv",
+  "preprocessing": {
+    "module": "src.ml.preprocessing.clean_ticket_text",
+    "raw_rows": 10000,
+    "clean_rows": 10000,
+    "dropped_rows": 0
+  },
+  "split": {
+    "strategy": "Stratified 80/20 on category__priority",
+    "random_state": 42,
+    "train_rows": 8000,
+    "test_rows": 2000,
+    "selection_cv": "StratifiedKFold(n_splits=5, shuffle=True, random_state=42)"
+  },
+  "tfidf_configuration": {
+    "max_features": 5000,
+    "ngram_range": [
+      1,
+      2
+    ],
+    "sublinear_tf": true,
+    "vocabulary_size": 5000
+  },
+  "confidence_threshold": {
+    "default": 0.65,
+    "status": "provisional"
+  },
+  "category_classes": [
+    "ACCOUNT",
+    "CANCELLATION",
+    "DELIVERY",
+    "PAYMENT",
+    "REFUND",
+    "TECHNICAL"
+  ],
+  "priority_classes": [
+    "CRITICAL",
+    "HIGH",
+    "LOW",
+    "MEDIUM"
+  ],
+  "selected_category_model": "LogisticRegression",
+  "selected_priority_model": "LogisticRegression",
+  "benchmarks": {
+    "category": {
+      "LogisticRegression": {
+        "cv_f1_macro": 1.0,
+        "accuracy": 1.0,
+        "precision_macro": 1.0,
+        "recall_macro": 1.0,
+        "f1_macro": 1.0,
+        "precision_weighted": 1.0,
+        "recall_weighted": 1.0,
+        "f1_weighted": 1.0,
+        "log_loss": 0.058328,
+        "confusion_matrix_labels": [
+          "ACCOUNT",
+          "CANCELLATION",
+          "DELIVERY",
+          "PAYMENT",
+          "REFUND",
+          "TECHNICAL"
+        ],
+        "confusion_matrix": [
+          [
+            320,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            240,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            420,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            400,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            320,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            300
+          ]
+        ],
+        "is_selected": true
+      },
+      "MultinomialNB": {
+        "cv_f1_macro": 1.0,
+        "accuracy": 1.0,
+        "precision_macro": 1.0,
+        "recall_macro": 1.0,
+        "f1_macro": 1.0,
+        "precision_weighted": 1.0,
+        "recall_weighted": 1.0,
+        "f1_weighted": 1.0,
+        "log_loss": 5.7e-05,
+        "confusion_matrix_labels": [
+          "ACCOUNT",
+          "CANCELLATION",
+          "DELIVERY",
+          "PAYMENT",
+          "REFUND",
+          "TECHNICAL"
+        ],
+        "confusion_matrix": [
+          [
+            320,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            240,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            420,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            400,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            320,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            300
+          ]
+        ],
+        "is_selected": false
+      },
+      "CalibratedLinearSVC": {
+        "cv_f1_macro": 1.0,
+        "accuracy": 1.0,
+        "precision_macro": 1.0,
+        "recall_macro": 1.0,
+        "f1_macro": 1.0,
+        "precision_weighted": 1.0,
+        "recall_weighted": 1.0,
+        "f1_weighted": 1.0,
+        "log_loss": 0.002308,
+        "confusion_matrix_labels": [
+          "ACCOUNT",
+          "CANCELLATION",
+          "DELIVERY",
+          "PAYMENT",
+          "REFUND",
+          "TECHNICAL"
+        ],
+        "confusion_matrix": [
+          [
+            320,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            240,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            420,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            400,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            320,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            300
+          ]
+        ],
+        "is_selected": false
+      },
+      "RandomForest": {
+        "cv_f1_macro": 1.0,
+        "accuracy": 1.0,
+        "precision_macro": 1.0,
+        "recall_macro": 1.0,
+        "f1_macro": 1.0,
+        "precision_weighted": 1.0,
+        "recall_weighted": 1.0,
+        "f1_weighted": 1.0,
+        "log_loss": 0.04816,
+        "confusion_matrix_labels": [
+          "ACCOUNT",
+          "CANCELLATION",
+          "DELIVERY",
+          "PAYMENT",
+          "REFUND",
+          "TECHNICAL"
+        ],
+        "confusion_matrix": [
+          [
+            320,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            240,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            420,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            400,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            320,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            300
+          ]
+        ],
+        "is_selected": false
+      }
+    },
+    "priority": {
+      "LogisticRegression": {
+        "cv_f1_macro": 0.956168,
+        "accuracy": 0.96,
+        "precision_macro": 0.96311,
+        "recall_macro": 0.957751,
+        "f1_macro": 0.960343,
+        "precision_weighted": 0.960157,
+        "recall_weighted": 0.96,
+        "f1_weighted": 0.96001,
+        "log_loss": 0.219422,
+        "confusion_matrix_labels": [
+          "CRITICAL",
+          "HIGH",
+          "LOW",
+          "MEDIUM"
+        ],
+        "confusion_matrix": [
+          [
+            262,
+            15,
+            0,
+            0
+          ],
+          [
+            7,
+            607,
+            0,
+            13
+          ],
+          [
+            0,
+            0,
+            358,
+            16
+          ],
+          [
+            0,
+            18,
+            11,
+            693
+          ]
+        ],
+        "is_selected": true
+      },
+      "MultinomialNB": {
+        "cv_f1_macro": 0.956002,
+        "accuracy": 0.96,
+        "precision_macro": 0.96311,
+        "recall_macro": 0.957751,
+        "f1_macro": 0.960343,
+        "precision_weighted": 0.960157,
+        "recall_weighted": 0.96,
+        "f1_weighted": 0.96001,
+        "log_loss": 0.445683,
+        "confusion_matrix_labels": [
+          "CRITICAL",
+          "HIGH",
+          "LOW",
+          "MEDIUM"
+        ],
+        "confusion_matrix": [
+          [
+            262,
+            15,
+            0,
+            0
+          ],
+          [
+            7,
+            607,
+            0,
+            13
+          ],
+          [
+            0,
+            0,
+            358,
+            16
+          ],
+          [
+            0,
+            18,
+            11,
+            693
+          ]
+        ],
+        "is_selected": false
+      },
+      "CalibratedLinearSVC": {
+        "cv_f1_macro": 0.956168,
+        "accuracy": 0.96,
+        "precision_macro": 0.96311,
+        "recall_macro": 0.957751,
+        "f1_macro": 0.960343,
+        "precision_weighted": 0.960157,
+        "recall_weighted": 0.96,
+        "f1_weighted": 0.96001,
+        "log_loss": 0.204128,
+        "confusion_matrix_labels": [
+          "CRITICAL",
+          "HIGH",
+          "LOW",
+          "MEDIUM"
+        ],
+        "confusion_matrix": [
+          [
+            262,
+            15,
+            0,
+            0
+          ],
+          [
+            7,
+            607,
+            0,
+            13
+          ],
+          [
+            0,
+            0,
+            358,
+            16
+          ],
+          [
+            0,
+            18,
+            11,
+            693
+          ]
+        ],
+        "is_selected": false
+      },
+      "RandomForest": {
+        "cv_f1_macro": 0.952073,
+        "accuracy": 0.958,
+        "precision_macro": 0.96156,
+        "recall_macro": 0.955253,
+        "f1_macro": 0.958272,
+        "precision_weighted": 0.958242,
+        "recall_weighted": 0.958,
+        "f1_weighted": 0.958014,
+        "log_loss": 0.235989,
+        "confusion_matrix_labels": [
+          "CRITICAL",
+          "HIGH",
+          "LOW",
+          "MEDIUM"
+        ],
+        "confusion_matrix": [
+          [
+            260,
+            17,
+            0,
+            0
+          ],
+          [
+            7,
+            607,
+            0,
+            13
+          ],
+          [
+            0,
+            0,
+            358,
+            16
+          ],
+          [
+            0,
+            20,
+            11,
+            691
+          ]
+        ],
+        "is_selected": false
+      }
+    }
+  },
+  "training_date": "2026-11-30T14:24:00.406704+00:00"
+}

@@ -1,0 +1,21 @@
+{
+  "name": "customer-support-intelligence-platform",
+  "version": "1.0.0",
+  "description": "Production-style multi-channel customer support triage, operations, and analytics platform built with **FastAPI**, **PostgreSQL 16**, **SQLAlchemy 2.0-style ORM**, **Scikit-learn**, **single-call SLA-aware LLM drafting**, and a **REST-isolated Streamlit UI**.",
+  "main": "index.js",
+  "directories": {
+    "doc": "docs",
+    "test": "tests"
+  },
+  "scripts": {
+    "lint:md": "markdownlint README.md \"docs/**/*.md\"",
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "devDependencies": {
+    "markdownlint-cli": "^0.50.1"
+  }
+}
